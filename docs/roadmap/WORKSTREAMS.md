@@ -1,0 +1,57 @@
+# Engineering workstreams and subplans
+Dependencies and closure in [MASTER-PLAN.md](MASTER-PLAN.md); [VALIDATION.md](VALIDATION.md). Each ID is an independently testable deliverable; all start NOT_STARTED unless existing functionality is verified through P00. Owner roles below are proposed, not assigned staffing. Evidence per task: PR/commit, exact commands/versions, raw results, staged demo or explicit not-applicable, risks and rollback. Scope of final platform includes all phases.
+## P00 — baseline (engineering lead)
+- P00.1 Map all platform, SDK Python/JS, research, verify and Gateway repos; branches/tags/commits, previous plans including R1–R10 and unresolved work, package registry releases; read-only deployment inventory Vercel/Railway/Supabase, DB schema/RLS/functions, Redis persistence/health, no secrets. Output baseline manifest and gap matrix.
+- P00.2 Reproduce platform build/lint/typecheck, SDK and Gateway suites in pinned environments; inspect CI; add lockfile and CI if absent through reviewed PR. Verify existing signup, provision, evaluation, monitoring, fault preview, public passport opt-in, key rotation, account export/delete and billing journey in staging.
+- P00.3 Threat model, data flow, dependency and cost inventory; inspect Next.js/dependency advisories and upgrade with regression tests; define staging resources and spending cap for founder approval.
+- P00.4 ADRs, version compatibility, test fixtures, existing feature preservation, release/rollback plan. Close only with verified baseline or explicitly accepted blocker; security-critical blockers prevent next dependent work.
+## P01 — shared foundation (backend/platform)
+- P01.1 Tenant/workspace/project/environment, agent registry and versioning, migrate legacy user-owned records with dry run, backup and rollback; RBAC owner/admin/builder/operator/approver/auditor/viewer/service identity.
+- P01.2 Run/session/event/trace schemas and state machine; durable outbox, idempotency, ordering/dedup, API validation, pagination, tenant access checks and quotas.
+- P01.3 Versioned policy document, deterministic decision service, approval service with exact action binding, expiry and multi-party workflow; halt/escalation lifecycle, alert channels.
+- P01.4 Audit/event store, evidence provenance, data export/deletion/retention, secret references; usage ledger, budgets and entitlements, no bypass through direct DB/API.
+- P01.5 Python/TypeScript contract packages, OpenAPI/JSON Schema and conformance fixtures; CI integration. Close with two independent tenants, unauthorized requests rejected, concurrent budgets and valid/invalid approval tests.
+## P02 — Connect & direct model providers (integration)
+- P02.1 External SDK and HTTP/webhook integration B/C; signed lifecycle events, tool-intent/result API, decision response, retries, sample custom agent and no-code endpoint registration; capability display.
+- P02.2 OpenAI Responses API function tools with model wrapper, tool interceptor, events, budgets, timeout and halt; distinguish provider-hosted tools.
+- P02.3 Anthropic Messages API tool_use/tool_result loop, equivalent boundary tests; direct provider configs with BYOK secret broker.
+- P02.4 Agent SDK and Claude Agent SDK wrappers/hooks, compatibility with hosted/managed agents conditional on API access; initially deliver direct API paths first. OTel intake schema with redaction and trace correlation. Test real sandbox tool and real API with authorized spend.
+- P02.5 Onboarding docs/snippets/CLI, export config, SDK parity matrix and migration path. Close with a customer-hosted agent and generic HTTP agent plus both provider paths, end-to-end lifecycle and proven control scope.
+## P03 — native Agent Studio (frontend/full stack)
+- P03.1 Build native/import existing wizard, model, system instructions, input/output schemas, tools, memory, version/config and quotas; presets for support, CRM and document operations. Secrets references only.
+- P03.2 Visual graph and code/config mode, validation of branching/conditions, handoffs, bounded loops, multi-agent topology, permissions per agent/edge, state/checkpoint and human approval nodes. Do not build arbitrary new orchestration engine.
+- P03.3 Test/sandbox preview, dry run with simulated effects, publish immutable version/deployment, manual/webhook/scheduled run, export config/SDK and round-trip import; no automatic unreviewed publishing.
+- P03.4 Template lifecycle, edit/clone/archive, collaboration/RBAC, version diff and rollback, UI accessibility/mobile. Close with working single- and multi-agent tasks using both providers; policy and audit enabled by default.
+## P04 — reliability lab and monitoring (research + platform)
+- P04.1 Preserve existing fault preview as Reliability Lab, implement executable seeded battery/scenario runner, task vs real wrapped-tool injection separated; staging opt-in, safe targets.
+- P04.2 Live traces, tool outcomes, latency/cost, five metric versions, E0/E1/E2, observed vs reported; alert on behavior drift, repeated calls, faults, budget, stale data.
+- P04.3 Replay, regression comparison, comparability/unknown states, canary, CI gate, readiness + operational passports, signed receipts and evidence retention/verification; evidence from actual behavior, not just text.
+- P04.4 Fault taxonomy, scoring calibration, reproducibility, metric uncertainty, observer overhead. Close with repeated seeded runs, drift/negative controls, evidence chain and pre/post release gate.
+## P05 — enforcement & recovery (security/runtime)
+- P05.1 Review SDK R8 and Gateway decide/result/evidence, reproduce two-process test and bypass negative controls, implement independently isolated PEP with brokered credentials, workload identity, egress restrictions, decision tokens, local deterministic policies/failure modes.
+- P05.2 Durable intent and action state machine, idempotency, policy/approval binding, concurrency/fencing, receipt verification, crash injection before/after dispatch and after external commit. Real test-mode payment and CRM/HTTP tools with permission/spending approval, no real customer effects.
+- P05.3 Human-in-loop approval, suspend/resume, reject/edit/re-authorize, halt safe points and hard boundary denial, escalation, bounded retries, incident timeline.
+- P05.4 Recovery planner using evidence, Adapt-Plan/EDM candidate mechanisms, checkpoint semantics, tool/model switch, reconciliation, explicit authorized compensation, unknown outcome escalation. Verified postconditions before resume; hard constraints immutable to agent.
+- P05.5 Adversarial integration tests (prompt injection, compromised agent code, direct tool/credential bypass, policy/approval tampering, stale tokens, network split, duplicate callbacks, races), independent review. Close only under VALIDATION gates; cooperative paths visibly downgraded.
+## P06 — adapter ecosystem (integration)
+- P06.1 LangGraph state/checkpoint/interrupt/resume, LangChain tool middleware/callbacks, CrewAI tasks/flows/guardrails/HITL mapping; pin versions, reuse existing adapters but expand independently where possible.
+- P06.2 Complete OpenAI Agents SDK, Claude Agent SDK, HTTP and custom Python/TS, OTel ingress/egress, direct provider adapters from P02. Capability manifest per tool/runtime/version, honest unsupported/conditional state; no parity assumptions.
+- P06.3 MCP client/tool-server integration and optional remote observability export; extra model providers and partner sample repos; adapter developer kit and compatibility CI, upgrade/deprecation matrix.
+- P06.4 Conformance across all 10 requested adapter targets, real tool tests and portability tests; at least five frameworks/provider execution paths with proven capabilities, never infer enforcement for telemetry-only.
+## P07 — hosting and infrastructure (SRE/security)
+- P07.1 Worker orchestration outside API process, signed image/source artifact and entrypoint manifests, queue/scheduler, resource limits, cancellation, retries, autoscaling and isolation per tenant/run.
+- P07.2 Sandboxes (evaluate isolation technology), rootless least privilege, filesystem and egress deny-default, credentials scoped to broker, secret rotation, supply chain scan/SBOM/image signature, malicious image tests, no privileged containers; container alone not sufficient for hostile code.
+- P07.3 Deployment versioning, health, logs, state/checkpoints, quotas/budget/retention, backup/restore, region and data residency options as verified, incident runbook, cost metering.
+- P07.4 Host imported Python/TS/OCI agents, native generated agents, hybrid sidecar and self-hosted distribution; onboarding without wholesale rewrites, export/migration and tenant teardown. P07.5 load/chaos/security review; no arbitrary code from untrusted tenants before isolation review. Close with two tenants, worker kill/restart, resource exhaustion, network denial, secret isolation and cost evidence.
+## P08 — integrated product (product + frontend)
+- P08.1 Unified dashboard navigation and fleet: Build, Import, Deploy, Runs, Monitor, Approvals, Incidents, Lab, Passport, Team, Billing. Preserve old routes and data.
+- P08.2 End-to-end flows for new builder, existing external, hosted import, multi-agent team; show evidence/control scope, quotas, settings, accessible mobile and desktop, localized foundation (English first; Arabic UI/RTL after core).
+- P08.3 Docs/API references, examples, onboarding, public marketing claims tied to tested features, status page, support and incident process. P08.4 E2E UI/security/regression suite, migration/rollback, pilot environment.
+## P09 — validation and pilots (QA/security/research)
+- P09.1 Freeze scenarios/baselines and cost accounting; run comparative trials per VALIDATION. P09.2 security review, performance/scale/fault tests, incident and restore drill. P09.3 consented pilots across new-build, external and hosted cohorts; collect onboarding, retention, actual willingness to pay and cost. P09.4 gate report with failures and scope; no unsupported product claims.
+## P10 — scientific program (research)
+- P10.1 Prior-art papers/products/patents and reproducible closest baselines; no first-of-kind assertion. P10.2 preregister closed-loop evidence-driven control protocol and negative controls, compare hard policies alone, framework recovery and evidence-driven interventions; ablate reliability evidence, planner and memory.
+- P10.3 Verify observed metrics vs task outcomes independently; confidence intervals, paired trials, domain/model generalization and missing evidence. P10.4 release sanitized data/code/negative results, paper after demonstrated contribution; third-party reproduction sought. Protect IP/ethical consent before publishing. Commercial ordinary capabilities distinct from scientific novelty.
+## P11 — commercial launch (product/business/SRE)
+- P11.1 Pricing experiments, actual COGS by plan, billing and webhooks, tenant entitlements, usage/metering and invoices, test mode first. P11.2 legal terms, privacy, DPA/SLA, retention and support commitments, entity/payment readiness verified; no compliance certification claims.
+- P11.3 Launch cohort and integrations directory, open SDK/sample templates/partner API, agencies/MSPs and developer distribution; no implied partnership. P11.4 phased production flags/canary, customer opt-in, rollback, support and security disclosures. Close on commercial gate; no guarantee of market leadership.
